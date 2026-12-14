@@ -64,6 +64,11 @@ RUN apt-get update && \
         m4 \
         # For font generation and cfn sorting
         nodejs \
+        # For tools/convert-gfx.py: rsvg-convert renders the colorlcd icons.
+        # jammy ships 2.52.5, the version the committed PNGs are made with
+        # (RSVG_CONVERT_VERSION in convert-gfx.py), so moving OS_CODENAME
+        # changes the rendered output.
+        librsvg2-bin \
         locales \
         # Install dependencies required by Qt libs
         libcups2-dev \
@@ -131,7 +136,8 @@ RUN uv venv \
         pillow \
         lz4 \
         pyelftools \
-        pydantic
+        pydantic \
+        rich
 # Add venv to PATH
 ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 

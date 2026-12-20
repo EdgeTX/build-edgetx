@@ -117,6 +117,7 @@ RUN locale-gen \
         ru_RU.UTF-8 \
         sv_SE.UTF-8 \
         sk_SK.UTF-8 \
+        th_TH.UTF-8 \
         zh_TW.UTF-8 \
         uk_UA.UTF-8
 
